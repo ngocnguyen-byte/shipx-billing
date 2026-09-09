@@ -65,6 +65,11 @@ function toISO(d){ if(d instanceof Date){ /* SheetJS returns dates 30s short of 
   const s=String(d??"").trim(); const m=s.match(/^(\d{4}-\d{2}-\d{2})/); if(m) return m[1];
   const y=s.match(/^(19|20)(\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$/);   /* FedEx ships dates as 20260620 */
   if(y) return y[1]+y[2]+"-"+y[3]+"-"+y[4];
+  /* FedEx "Ship Date (formatted)" is text: 23-Jul-2026 — without this the month of a FedEx
+     run cannot be read and every output file was named with today's date instead */
+  const t=s.match(/^(\d{1,2})[-\/ ]([A-Za-z]{3})[a-z]*[-\/ ](\d{4})$/);
+  if(t){ const mi=MON.findIndex(m=>m.toLowerCase()===t[2].toLowerCase());
+    if(mi>=0) return t[3]+"-"+String(mi+1).padStart(2,"0")+"-"+String(t[1]).padStart(2,"0"); }
   return s; }
 function periodOf(iso){ const m=String(iso).match(/^(\d{4})-(\d{2})/); if(!m) return {y:"?",q:"?",m:"?"};
   const q="Q"+Math.ceil(parseInt(m[2])/3); return {y:m[1], q:m[1]+" "+q, m:m[1]+"-"+m[2]}; }
