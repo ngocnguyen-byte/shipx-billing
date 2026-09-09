@@ -5284,7 +5284,7 @@ function renderResult(id){
         <button class="subtle sm" onclick="clearFedexFixes('${id}')">Clear answers</button>
         <button class="subtle sm dl" onclick="downloadReview('${id}')">⭳ Download review list</button>
       </div></div>
-      <div class="tbl-scroll" style="max-height:380px"><table><thead><tr><th>AWB</th><th>Ref / Sender</th><th>Reason</th><th style="min-width:240px">Your answer</th></tr></thead><tbody>`;
+      <div class="tbl-scroll" style="max-height:380px"><table><thead><tr><th>AWB</th><th>Invoice Type</th><th>Ref / Sender</th><th>Reason</th><th style="min-width:240px">Your answer</th></tr></thead><tbody>`;
     res.review.slice(0,200).forEach(rv=>{
       const awb=String(rv.awb||""); const fix=fixes[awb]||{};
       const isCust=String(rv.reason||"").indexOf("Unknown customer")===0;
@@ -5304,7 +5304,7 @@ function renderResult(id){
            :fix.customer===FEDEX_AMILOMY?`<div class="muted" style="font-size:12px;margin-bottom:6px">Freight = FedEx freight ×1.005 ×1.05; fuel &amp; other surcharge billed at cost — no rate card needed.</div>`
            :cardCtrl);
       }
-      h+=`<tr><td>${esc(awb)}</td><td>${esc(rv.ref||rv.senderco||rv.billto||"")}</td><td class="muted">${esc(rv.reason)}</td><td>${ctrl}</td></tr>`;
+      h+=`<tr><td>${esc(awb)}</td><td style="white-space:nowrap">${esc(rv.itype||"")}</td><td>${esc(rv.ref||rv.senderco||rv.billto||"")}</td><td class="muted">${esc(rv.reason)}</td><td>${ctrl}</td></tr>`;
     });
     h+=`</tbody></table></div>${res.review.length>200?`<p class="muted">Showing 200 of ${res.review.length}.</p>`:""}</div>`;
   }
