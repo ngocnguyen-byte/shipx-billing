@@ -28,8 +28,11 @@ create table if not exists public.billing_records (
   review_count int  default 0,
   files        jsonb default '[]'::jsonb,
   saved_by     text,
-  saved_at     timestamptz not null default now()
+  saved_at     timestamptz not null default now(),
+  input_rows   jsonb default '[]'::jsonb
 );
+-- If you created the table before input_rows existed, run just this line:
+-- alter table public.billing_records add column if not exists input_rows jsonb default '[]'::jsonb;
 
 create index if not exists billing_records_saved_at_idx on public.billing_records (saved_at desc);
 create index if not exists billing_records_service_idx  on public.billing_records (service_id);
